@@ -14,6 +14,10 @@ public class ModSupportLoader {
                 FirstPersonAPI.registerPlayerHandler(new FreecamSupport());
                 FirstPersonBase.LOGGER.info("Freecam support loaded.");
             }
+            if (ModLoaderUtil.isModLoaded("parcool")) {
+                ParCoolCompat.enable();
+                FirstPersonBase.LOGGER.info("ParCool support loaded.");
+            }
         } catch (Throwable ex) {
             FirstPersonBase.LOGGER.warn("Error during initialization of mod support.", ex);
         }

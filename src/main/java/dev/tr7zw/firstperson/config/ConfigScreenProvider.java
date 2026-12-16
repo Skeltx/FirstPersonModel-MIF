@@ -64,6 +64,9 @@ public class ConfigScreenProvider {
             options.add(getOnOffOption("text.firstperson.option.firstperson.vanillaHandsSkipSwimming",
                     () -> FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming,
                     b -> FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming = b));
+            options.add(getOnOffOption("text.firstperson.option.firstperson.parCoolCompat",
+                    () -> FirstPersonModelCore.instance.getConfig().parCoolCompat,
+                    b -> FirstPersonModelCore.instance.getConfig().parCoolCompat = b));
 
             var optionList = createOptionList(options);
             optionList.setGap(-1);

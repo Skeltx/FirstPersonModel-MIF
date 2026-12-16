@@ -1,0 +1,16 @@
+// Helper for building only the 1.20.1 Forge node of the FirstPerson ParCool fork.
+// The fork restricts legacy.json/modern.json to 1.20.1-forge, so Stonecutter treats it as
+// the active node and otherwise passes the raw (26.x) root sources to javac. Point the
+// compileJava task at the preprocessed sources produced by stonecutterGenerate instead.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject.findProject(':1.20.1-forge')
+    if (p != null) {
+        def generatedJava = p.file('build/generated/stonecutter/main/java')
+        def cj = p.tasks.named('compileJava').get()
+        cj.setSource(p.files({ generatedJava }))
+        cj.dependsOn(p.tasks.named('stonecutterGenerate'))
+        cj.doFirst {
+            println "FirstPerson ParCool fork: compiling ${source.files.size()} generated Java source files"
+        }
+    }
+}

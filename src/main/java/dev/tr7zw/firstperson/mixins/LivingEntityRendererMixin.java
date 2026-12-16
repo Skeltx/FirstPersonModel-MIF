@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.*;
 import dev.tr7zw.firstperson.*;
 import dev.tr7zw.firstperson.InventoryUtil;
 import dev.tr7zw.firstperson.access.*;
+import dev.tr7zw.firstperson.modsupport.*;
 import dev.tr7zw.firstperson.versionless.mixinbase.*;
 import dev.tr7zw.transition.mc.*;
 import net.minecraft.client.*;
@@ -151,7 +152,8 @@ public abstract class LivingEntityRendererMixin {
             }
         }
         if (livingEntity instanceof AbstractClientPlayer player && (Object) model instanceof PlayerModel playerModel
-                && FirstPersonModelCore.instance.getLogicHandler().isSwimming(player)) {
+                && FirstPersonModelCore.instance.getLogicHandler().isSwimming(player)
+                && !ParCoolCompat.isAnimatingLocalPlayer(player)) {
             ((ModelPartBase) (Object) playerModel.body).setHidden();
             //? if >= 1.21.3 {
             

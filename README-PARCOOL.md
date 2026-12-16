@@ -1,0 +1,63 @@
+# FirstPerson + ParCool (Abandoned City 2.0 fork)
+
+Форк **First-person Model 2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** на теле от первого лица.
+
+- modId: `firstperson` (заменяет оригинальный First-person Model, конфликтовать с ним нельзя)
+- версия форка: `2.8.0-parcool.1`
+- исходная лицензия и `LICENSE` сохранены (tr7zw Protective License)
+- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.1-mc1.20.1.jar`
+
+## Что добавлено
+
+### ParCool
+
+- Интеграция опциональная: если ParCool не установлен, форк работает как обычный First-person Model.
+- Пока FirstPerson рисует тело игрока в первом лице, ParCool переключается с урезанного `fpv_blend`/поворота камеры на **полную трансформацию тела третьего лица** (`ParCoolPlayerAnimatorMixin`).
+- Работают все анимации, зарегистрированные в системе анимаций ParCool: встроенные действия, действия из Puffish Bridge и анимации других модов через API/ресурсы ParCool.
+- Пока активна ParCool-анимация:
+  - отключаются ванильные руки FirstPerson (`showVanillaHands`), чтобы не было дублей;
+  - не применяются динамический доворот рук и скрытие рукавов FirstPerson;
+  - руки и удерживаемый предмет остаются на модели и следуют за анимированной рукой ParCool;
+  - для `fast_swim`/`crawl` не скрывается корпус и элитры, как это делается для обычного плавания.
+- Камера остаётся в первом лице; эффекты вращения камеры ParCool при этом не накладываются — показывается сама анимация тела, ног, рук и предмета.
+
+### Not Enough Animations и Eating Animations
+
+- **Not Enough Animations** (NEA): `NotEnoughAnimationsTransformerMixin` пропускает обновление модели со стороны NEA только на время активной ParCool-анимации, чтобы поза ParCool не перезаписывалась. Вне ParCool-анимаций NEA и его интеграция с First-person Model работают как обычно.
+- **Eating Animations**: отдельный хук не требуется — мод анимирует спрайт еды через `ItemModel`-предикаты (`eatinganimation:eating`/`eat`), поэтому анимация поедания воспроизводится на предмете в руке модели FirstPerson, в том числе когда рука следует за позой ParCool.
+
+### Конфигурация
+
+В `config/firstperson.json` добавлен параметр:
+
+```json
+"parCoolCompat": true
+```
+
+Он также доступен в экране настроек FirstPerson как **ParCool Animations / Анимации ParCool**. При `false` интеграция с ParCool отключается и возвращается стандартное поведение First-person Model.
+
+Оба интеграционных микшина подключаются через `FirstPersonMixinPlugin` только при наличии соответствующих классов ParCool/NEA в игре.
+
+## Установка
+
+1. Убери из `minecraft/mods/03_UI_HUD/` оригинальный `firstperson-forge-*.jar`, если он есть.
+2. Положи `firstperson-forge-2.8.0-parcool.1-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/`.
+3. ParCool 4.0.2.0 должен быть установлен (в сборке лежит в `14_Survival_Stats`). Дополнительных зависимостей у форка нет.
+
+## Сборка (без запуска игры)
+
+Форк целится только в ветку Forge 1.20.1. Для сборки нужны JDK 25 (запуск Gradle/Stonecutter) и JDK 21 (toolchain компиляции):
+
+```powershell
+$env:JAVA_HOME = '<путь к JDK 25>'
+java -Dorg.gradle.java.installations.paths=<путь к JDK 21> `
+  -classpath gradle\wrapper\gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain `
+  :1.20.1-forge:build -Pbuild.release `
+  --init-script=gradle/parcool-single-version.init.gradle
+```
+
+Готовый jar появляется в `versions/1.20.1-forge/build/libs/`.
+
+## Проверка
+
+Собрано и проверено статически без запуска Minecraft: компиляция 42 исходников, проверка состава jar, манифеста, `firstperson.mixins.json`, refmap, наличия классов/аннотаций микшинов, значений конфигурации по умолчанию и языковых ключей. Внутриигровая проверка не проводилась по условию задачи.

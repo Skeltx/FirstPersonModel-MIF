@@ -1,9 +1,12 @@
 {
     "required": true,
     "package": "dev.tr7zw.firstperson.mixins",
+    "plugin": "dev.tr7zw.firstperson.mixins.FirstPersonMixinPlugin",
     "compatibilityLevel": "JAVA_8",
     "mixins": [],
     "client": [
+        "parcool.ParCoolPlayerAnimatorMixin",
+        "nea.NotEnoughAnimationsTransformerMixin",
         "AgeableListModelMixin",
         "ArmorFeatureRendererMixin",
         "CustomHeadLayerMixin",

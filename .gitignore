@@ -55,3 +55,6 @@ src/main/neoforge-resources/META-INF/neoforge.mods.toml
 pmd-rules.xml
 /buildSrc
 /versions
+
+# fork build helper
+!gradle/parcool-single-version.init.gradle

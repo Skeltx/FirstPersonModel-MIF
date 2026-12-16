@@ -31,5 +31,7 @@
     "modmenu.summaryTranslation.firstperson": "Enables the third-person Model in first-person",
     "modmenu.descriptionTranslation.firstperson": "Enables the third-person Model in first-person",
     "text.firstperson.option.firstperson.vanillaHandsSkipSwimming": "Disable Vanilla Hands while Swimming",
-    "text.firstperson.option.firstperson.vanillaHandsSkipSwimming.tooltip": "Disables the Vanilla Hands while swimming(also ignoring the dynamic mode)"
+    "text.firstperson.option.firstperson.vanillaHandsSkipSwimming.tooltip": "Disables the Vanilla Hands while swimming(also ignoring the dynamic mode)",
+    "text.firstperson.option.firstperson.parCoolCompat": "ParCool Animations",
+    "text.firstperson.option.firstperson.parCoolCompat.tooltip": "Plays full ParCool action animations on the first-person body, including actions added by other mods"
 }

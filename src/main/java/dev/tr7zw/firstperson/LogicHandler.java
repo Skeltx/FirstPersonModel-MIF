@@ -1,6 +1,7 @@
 package dev.tr7zw.firstperson;
 
 import dev.tr7zw.firstperson.api.*;
+import dev.tr7zw.firstperson.modsupport.*;
 import dev.tr7zw.firstperson.versionless.*;
 import dev.tr7zw.firstperson.versionless.config.*;
 import dev.tr7zw.transition.mc.*;
@@ -224,6 +225,10 @@ public class LogicHandler {
      * @return
      */
     public boolean showVanillaHands(ItemStack mainhand, ItemStack offhand) {
+        if (ParCoolCompat.isAnimatingLocalPlayer(client.player)) {
+            // While ParCool animates the body, vanilla hands would not follow the pose.
+            return false;
+        }
         return fpm.getConfig().vanillaHandsMode == VanillaHands.ALL
                 || fpm.getConfig().vanillaHandsMode == VanillaHands.ALL_DOUBLE
                 || (fpm.getConfig().vanillaHandsMode == VanillaHands.ITEMS
@@ -252,6 +257,10 @@ public class LogicHandler {
      * @return
      */
     public boolean hideArmsAndItems(LivingEntity livingEntity, ItemStack mainhand, ItemStack offhand) {
+        if (livingEntity instanceof Player player && ParCoolCompat.isAnimatingLocalPlayer(player)) {
+            // Keep the arms and held items on the body so they follow the ParCool pose.
+            return false;
+        }
         if (FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming && livingEntity instanceof Player player
                 && isSwimming(player)) {
             return false;
@@ -284,6 +293,10 @@ public class LogicHandler {
      * @return
      */
     public boolean dynamicHandsEnabled(LivingEntity livingEntity, ItemStack mainhand, ItemStack offhand) {
+        if (livingEntity instanceof Player player && ParCoolCompat.isAnimatingLocalPlayer(player)) {
+            // Do not add the vanilla arm offset or hide sleeves while ParCool drives the body.
+            return false;
+        }
         if (FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming && livingEntity instanceof Player player
                 && isSwimming(player)) {
             return false;

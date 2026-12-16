@@ -3,6 +3,7 @@ package dev.tr7zw.firstperson.mixins;
 import com.mojang.blaze3d.vertex.*;
 import dev.tr7zw.firstperson.access.*;
 import dev.tr7zw.firstperson.*;
+import dev.tr7zw.firstperson.modsupport.*;
 import net.minecraft.client.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.layers.*;
@@ -47,7 +48,8 @@ public class ElytraLayerMixin<T extends LivingEntity> {
             //? } else {
             /*if (FirstPersonModelCore.instance.isRenderingPlayer()
                 && Minecraft.getInstance().getCameraEntity() instanceof AbstractClientPlayer player
-                && FirstPersonModelCore.instance.getLogicHandler().isSwimming(player)) {
+                && FirstPersonModelCore.instance.getLogicHandler().isSwimming(player)
+                && !ParCoolCompat.isAnimatingLocalPlayer(player)) {
             
             *///? }
 
