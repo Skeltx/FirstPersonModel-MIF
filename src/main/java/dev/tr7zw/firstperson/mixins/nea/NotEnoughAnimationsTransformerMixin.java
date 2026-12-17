@@ -26,7 +26,7 @@ public class NotEnoughAnimationsTransformerMixin {
 
     @Inject(method = "updateModel", at = @At("HEAD"), cancellable = true, remap = false)
     private void firstperson$parCoolPosePriority(AbstractClientPlayer player, PlayerModel model, float partialTick,
-            CallbackInfo ci) {
+            CallbackInfo targetCallback, CallbackInfo ci) {
         if (ParCoolCompat.isAnimatingLocalPlayer(player)) {
             ci.cancel();
         }
