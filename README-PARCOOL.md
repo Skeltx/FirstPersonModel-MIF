@@ -3,9 +3,9 @@
 Форк **First-person Model 2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** на теле от первого лица.
 
 - modId: `firstperson` (заменяет оригинальный First-person Model, конфликтовать с ним нельзя)
-- версия форка: `2.8.0-parcool.3`
+- версия форка: `2.8.0-parcool.4`
 - исходная лицензия и `LICENSE` сохранены (tr7zw Protective License)
-- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.3-mc1.20.1.jar`
+- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.4-mc1.20.1.jar`
 
 ## Что добавлено
 
@@ -19,7 +19,8 @@
   - не применяются динамический доворот рук и скрытие рукавов FirstPerson;
   - руки и удерживаемый предмет остаются на модели и следуют за анимированной рукой ParCool;
   - для `fast_swim`/`crawl` не скрывается корпус и элитры, как это делается для обычного плавания.
-- Камера остаётся в первом лице; эффекты вращения камеры ParCool при этом не накладываются — показывается сама анимация тела, ног, рук и предмета.
+- Камера остаётся в первом лице и привязывается к анимированному туловищу: `ParCoolOffsetHandler` компенсирует смещение/поворот BODY-трансформации ParCool, удерживая голову/корпус у камеры, а вращение камеры ParCool (`cameraRotation`) снова применяется через его штатный viewport-хук. При этом полная анимация тела (включая BODY-трансформацию) остаётся на модели.
+- При удержании огнестрельного оружия из TaCZ или Superb Warfare (`ModdedGunCompat`) тело и руки FirstPerson скрываются, а ванильный конвейер рук остаётся включённым — оружейный мод рисует свою родную модель и анимации от первого лица. Переключатель: `hideHandsWithModdedGuns` (по умолчанию `true`) / «Скрывать руки с оружием».
 
 ### Not Enough Animations и Eating Animations
 
@@ -34,14 +35,14 @@
 "parCoolCompat": true
 ```
 
-Он также доступен в экране настроек FirstPerson как **ParCool Animations / Анимации ParCool**. При `false` интеграция с ParCool отключается и возвращается стандартное поведение First-person Model.
+Он также доступен в экране настроек FirstPerson как **ParCool Animations / Анимации ParCool**. При `false` интеграция с ParCool отключается и возвращается стандартное поведение First-person Model. Второй параметр — `hideHandsWithModdedGuns` (по умолчанию `true`), переключатель **Hide Hands With Guns / Скрывать руки с оружием**.
 
 Оба интеграционных микшина подключаются через `FirstPersonMixinPlugin` только при наличии соответствующих классов ParCool/NEA в игре.
 
 ## Установка
 
 1. Убери из `minecraft/mods/03_UI_HUD/` оригинальный `firstperson-forge-*.jar`, если он есть.
-2. Положи `firstperson-forge-2.8.0-parcool.3-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/` (в сборке Abandoned City 2.0 он перенесён в `minecraft/DLCs/Immersive DLC/mods/`).
+2. Положи `firstperson-forge-2.8.0-parcool.4-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/` (в сборке Abandoned City 2.0 он перенесён в `minecraft/DLCs/Immersive DLC/mods/`).
 3. ParCool 4.0.2.0 должен быть установлен (в сборке лежит в `14_Survival_Stats`). Дополнительных зависимостей у форка нет.
 
 ## Сборка (без запуска игры)

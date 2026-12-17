@@ -26,5 +26,7 @@
     "text.firstperson.option.firstperson.vanillaHandsSkipSwimming": "Отключить руки при плавании",
     "text.firstperson.option.firstperson.vanillaHandsSkipSwimming.tooltip": "Не показывать стандартные руки во время плавания (игнорирует динамический режим)",
     "text.firstperson.option.firstperson.parCoolCompat": "Анимации ParCool",
-    "text.firstperson.option.firstperson.parCoolCompat.tooltip": "Проигрывает полные анимации действий ParCool на теле от первого лица, включая действия из других модов"
+    "text.firstperson.option.firstperson.parCoolCompat.tooltip": "Проигрывает полные анимации действий ParCool на теле от первого лица, включая действия из других модов",
+    "text.firstperson.option.firstperson.hideHandsWithModdedGuns": "Скрывать руки с оружием",
+    "text.firstperson.option.firstperson.hideHandsWithModdedGuns.tooltip": "Скрывает руки тела от первого лица и включает родной вид оружия при удержании автоматов TaCZ или Superb Warfare"
 }

@@ -16,6 +16,7 @@ public class ModSupportLoader {
             }
             if (ModLoaderUtil.isModLoaded("parcool")) {
                 ParCoolCompat.enable();
+                FirstPersonAPI.registerPlayerHandler(new ParCoolOffsetHandler());
                 FirstPersonBase.LOGGER.info("ParCool support loaded.");
             }
         } catch (Throwable ex) {

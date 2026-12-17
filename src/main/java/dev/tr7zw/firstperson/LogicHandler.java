@@ -48,8 +48,13 @@ public class LogicHandler {
             if (System.currentTimeMillis() < timeout) {
                 return true;
             }
-            if (autoDisableItems.contains(InventoryUtil.getSelected(InventoryUtil.getInventory(client.player)).getItem())
-                    || autoDisableItems.contains(InventoryUtil.getOffhand(InventoryUtil.getInventory(client.player)).getItem())) {
+            ItemStack mainHand = InventoryUtil.getSelected(InventoryUtil.getInventory(client.player));
+            ItemStack offHand = InventoryUtil.getOffhand(InventoryUtil.getInventory(client.player));
+            if (ModdedGunCompat.isGun(mainHand) || ModdedGunCompat.isGun(offHand)) {
+                // Gun mods render their own first-person weapon view; do not draw the body model.
+                return true;
+            }
+            if (autoDisableItems.contains(mainHand.getItem()) || autoDisableItems.contains(offHand.getItem())) {
                 return true;
             }
             //? if >= 1.17.0 {
@@ -229,6 +234,10 @@ public class LogicHandler {
             // While ParCool animates the body, vanilla hands would not follow the pose.
             return false;
         }
+        if (ModdedGunCompat.isGun(mainhand) || ModdedGunCompat.isGun(offhand)) {
+            // Let the gun mod render its own first-person weapon view.
+            return true;
+        }
         return fpm.getConfig().vanillaHandsMode == VanillaHands.ALL
                 || fpm.getConfig().vanillaHandsMode == VanillaHands.ALL_DOUBLE
                 || (fpm.getConfig().vanillaHandsMode == VanillaHands.ITEMS
@@ -260,6 +269,10 @@ public class LogicHandler {
         if (livingEntity instanceof Player player && ParCoolCompat.isAnimatingLocalPlayer(player)) {
             // Keep the arms and held items on the body so they follow the ParCool pose.
             return false;
+        }
+        if (ModdedGunCompat.isGun(mainhand) || ModdedGunCompat.isGun(offhand)) {
+            // Gun mods supply their own first-person arms and weapon model.
+            return true;
         }
         if (FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming && livingEntity instanceof Player player
                 && isSwimming(player)) {
@@ -295,6 +308,9 @@ public class LogicHandler {
     public boolean dynamicHandsEnabled(LivingEntity livingEntity, ItemStack mainhand, ItemStack offhand) {
         if (livingEntity instanceof Player player && ParCoolCompat.isAnimatingLocalPlayer(player)) {
             // Do not add the vanilla arm offset or hide sleeves while ParCool drives the body.
+            return false;
+        }
+        if (ModdedGunCompat.isGun(mainhand) || ModdedGunCompat.isGun(offhand)) {
             return false;
         }
         if (FirstPersonModelCore.instance.getConfig().vanillaHandsSkipSwimming && livingEntity instanceof Player player

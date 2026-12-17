@@ -6,6 +6,7 @@
     "mixins": [],
     "client": [
         "parcool.ParCoolPlayerAnimatorMixin",
+        "parcool.ParCoolWorkingAnimationSetMixin",
         "nea.NotEnoughAnimationsTransformerMixin",
         "AgeableListModelMixin",
         "ArmorFeatureRendererMixin",

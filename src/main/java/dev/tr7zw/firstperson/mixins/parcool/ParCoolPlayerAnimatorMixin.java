@@ -45,14 +45,13 @@ public abstract class ParCoolPlayerAnimatorMixin {
     }
 
     /**
-     * First Person renders the full body model in first person, so ParCool's
-     * "first person view" branch (reduced fpv blend and camera rotation instead of
-     * body movement) must not be used. Reporting false makes ParCool compute and
-     * apply the normal full body transformation, while the camera stays in first
-     * person and the held item follows the animated arm.
+     * ParCool's first-person path normally skips its whole-body (BODY) transform
+     * in the renderer and turns it into camera rotation instead. First Person
+     * renders the body, so the BODY transform must still be applied to the model.
+     * Camera rotation keeps working through ParCool's regular viewport event.
      */
-    @Inject(method = "isFirstPersonViewPlayer", at = @At("HEAD"), cancellable = true, remap = false)
-    private void firstperson$useFullBodyAnimation(CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "cancelPlayerModelRotation", at = @At("HEAD"), cancellable = true, remap = false)
+    private void firstperson$keepBodyTransform(CallbackInfoReturnable<Boolean> cir) {
         if (ParCoolCompat.shouldUseFullBodyInFirstPerson()) {
             cir.setReturnValue(false);
         }

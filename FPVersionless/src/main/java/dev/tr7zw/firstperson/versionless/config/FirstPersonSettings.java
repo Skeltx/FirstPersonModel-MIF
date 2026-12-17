@@ -18,6 +18,7 @@ public class FirstPersonSettings {
     public boolean dynamicMode = true;
     public boolean vanillaHandsSkipSwimming = true;
     public boolean parCoolCompat = true;
+    public boolean hideHandsWithModdedGuns = true;
 
     public Set<String> autoVanillaHands = new HashSet<>(Arrays.asList("antiqueatlas:antique_atlas",
             "twilightforest:filled_magic_map", "twilightforest:filled_maze_map", "twilightforest:filled_ore_map",

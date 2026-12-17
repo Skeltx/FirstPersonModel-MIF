@@ -67,6 +67,9 @@ public class ConfigScreenProvider {
             options.add(getOnOffOption("text.firstperson.option.firstperson.parCoolCompat",
                     () -> FirstPersonModelCore.instance.getConfig().parCoolCompat,
                     b -> FirstPersonModelCore.instance.getConfig().parCoolCompat = b));
+            options.add(getOnOffOption("text.firstperson.option.firstperson.hideHandsWithModdedGuns",
+                    () -> FirstPersonModelCore.instance.getConfig().hideHandsWithModdedGuns,
+                    b -> FirstPersonModelCore.instance.getConfig().hideHandsWithModdedGuns = b));
 
             var optionList = createOptionList(options);
             optionList.setGap(-1);
