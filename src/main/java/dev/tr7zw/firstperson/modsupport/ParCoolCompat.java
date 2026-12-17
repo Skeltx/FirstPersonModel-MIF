@@ -20,6 +20,7 @@ public final class ParCoolCompat {
 
     private static volatile boolean available = false;
     private static volatile boolean localPlayerAnimating = false;
+    private static final ThreadLocal<Boolean> CHECKING_FPM = ThreadLocal.withInitial(() -> false);
 
     private ParCoolCompat() {
     }
@@ -66,27 +67,32 @@ public final class ParCoolCompat {
     }
 
     private static boolean isEnabledForClient() {
-        if (!available) {
+        if (!available || CHECKING_FPM.get()) {
             return false;
         }
-        FirstPersonModelCore instance = FirstPersonModelCore.instance;
-        if (instance == null || !instance.isEnabled() || instance.getConfig() == null) {
-            return false;
+        CHECKING_FPM.set(true);
+        try {
+            FirstPersonModelCore instance = FirstPersonModelCore.instance;
+            if (instance == null || !instance.isEnabled() || instance.getConfig() == null) {
+                return false;
+            }
+            if (!instance.getConfig().parCoolCompat) {
+                return false;
+            }
+            Minecraft mc = Minecraft.getInstance();
+            if (mc == null || mc.player == null || mc.options == null) {
+                return false;
+            }
+            if (mc.options.getCameraType() != CameraType.FIRST_PERSON) {
+                return false;
+            }
+            if (mc.getCameraEntity() != mc.player) {
+                return false;
+            }
+            return instance.getLogicHandler() != null && instance.getLogicHandler().shouldApplyThirdPerson(false);
+        } finally {
+            CHECKING_FPM.set(false);
         }
-        if (!instance.getConfig().parCoolCompat) {
-            return false;
-        }
-        Minecraft mc = Minecraft.getInstance();
-        if (mc == null || mc.player == null || mc.options == null) {
-            return false;
-        }
-        if (mc.options.getCameraType() != CameraType.FIRST_PERSON) {
-            return false;
-        }
-        if (mc.getCameraEntity() != mc.player) {
-            return false;
-        }
-        return instance.getLogicHandler() != null && instance.getLogicHandler().shouldApplyThirdPerson(false);
     }
 
 }

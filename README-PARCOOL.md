@@ -3,9 +3,9 @@
 Форк **First-person Model 2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** на теле от первого лица.
 
 - modId: `firstperson` (заменяет оригинальный First-person Model, конфликтовать с ним нельзя)
-- версия форка: `2.8.0-parcool.2`
+- версия форка: `2.8.0-parcool.3`
 - исходная лицензия и `LICENSE` сохранены (tr7zw Protective License)
-- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.2-mc1.20.1.jar`
+- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.3-mc1.20.1.jar`
 
 ## Что добавлено
 
@@ -41,7 +41,7 @@
 ## Установка
 
 1. Убери из `minecraft/mods/03_UI_HUD/` оригинальный `firstperson-forge-*.jar`, если он есть.
-2. Положи `firstperson-forge-2.8.0-parcool.2-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/` (в сборке Abandoned City 2.0 он перенесён в `minecraft/DLCs/Immersive DLC/mods/`).
+2. Положи `firstperson-forge-2.8.0-parcool.3-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/` (в сборке Abandoned City 2.0 он перенесён в `minecraft/DLCs/Immersive DLC/mods/`).
 3. ParCool 4.0.2.0 должен быть установлен (в сборке лежит в `14_Survival_Stats`). Дополнительных зависимостей у форка нет.
 
 ## Сборка (без запуска игры)

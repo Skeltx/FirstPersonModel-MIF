@@ -48,8 +48,8 @@ public class LogicHandler {
             if (System.currentTimeMillis() < timeout) {
                 return true;
             }
-            if (autoDisableItems.contains(client.player.getMainHandItem().getItem())
-                    || autoDisableItems.contains(client.player.getOffhandItem().getItem())) {
+            if (autoDisableItems.contains(InventoryUtil.getSelected(InventoryUtil.getInventory(client.player)).getItem())
+                    || autoDisableItems.contains(InventoryUtil.getOffhand(InventoryUtil.getInventory(client.player)).getItem())) {
                 return true;
             }
             //? if >= 1.17.0 {
