@@ -4,6 +4,7 @@ import dev.tr7zw.firstperson.api.*;
 import dev.tr7zw.firstperson.versionless.*;
 import dev.tr7zw.transition.loader.*;
 import lombok.experimental.*;
+import net.minecraftforge.common.MinecraftForge;
 
 @UtilityClass
 public class ModSupportLoader {
@@ -17,6 +18,7 @@ public class ModSupportLoader {
             if (ModLoaderUtil.isModLoaded("parcool")) {
                 ParCoolCompat.enable();
                 FirstPersonAPI.registerPlayerHandler(new ParCoolOffsetHandler());
+                MinecraftForge.EVENT_BUS.addListener(ParCoolCameraHandler::onSetupCamera);
                 FirstPersonBase.LOGGER.info("ParCool support loaded.");
             }
         } catch (Throwable ex) {

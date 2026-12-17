@@ -7,6 +7,7 @@
     "client": [
         "parcool.ParCoolPlayerAnimatorMixin",
         "parcool.ParCoolWorkingAnimationSetMixin",
+        "parcool.ParCoolAnimationEventHandlerMixin",
         "nea.NotEnoughAnimationsTransformerMixin",
         "AgeableListModelMixin",
         "ArmorFeatureRendererMixin",
