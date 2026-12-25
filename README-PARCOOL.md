@@ -1,12 +1,21 @@
-# FirstPerson + ParCool (Abandoned City 2.0 fork)
+# FirstPersonModel — Fork Multi-Integration (Abandoned City 2.0)
 
-Форк **First-person Model 2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** на теле от первого лица.
+**Статус: BETA** — мод в активной доработке, возможны баги и несовместимости.
+
+Мульти-интеграционный форк **First-person Model 2.8.0** для Minecraft **1.20.1 / Forge**, сделанный для сборки **Abandoned City 2.0** (DLC Immersive DLC). Добавляет поддержку анимаций ParCool 4.0.2.0 на теле от первого лица и совместимость с другими модами.
 
 - modId: `firstperson` (заменяет оригинальный First-person Model, конфликтовать с ним нельзя)
 - версия форка: `2.8.0-parcool.6`
+- сборка: **Abandoned City 2.0** (Minecraft 1.20.1 / Forge); в сборке мод входит в DLC Immersive DLC
+- интеграции:
+  - **ParCool 4.0.2.0** — полноценные анимации тела от первого лица; работают все действия, зарегистрированные в системе анимаций ParCool, включая Puffish Bridge и анимации других модов через API/ресурсы ParCool;
+  - **Not Enough Animations (NEA)** — не перезаписывает позу во время активной анимации ParCool;
+  - **TaCZ** и **Superb Warfare** — при удержании оружия скрываются только руки и предмет на модели, туловище и ноги остаются видны;
+  - **Eating Animations** — анимация еды работает на предмете в руке через ItemModel-предикаты, отдельный хук не нужен;
+  - **Freecam** и **PlayerAnimator** — штатные интеграции, унаследованные от апстрима.
 - исходная лицензия и `LICENSE` сохранены: MIT, Copyright © 2019 tr7zw; изменения форка распространяются под той же MIT
-- готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases) (после сборки — `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar`)
-- репозиторий: [Skeltx/FirstPersonModel-ParCool](https://github.com/Skeltx/FirstPersonModel-ParCool), ветка `parcool-1.20.1` (форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel))
+- готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-Multi-Integration-Fork/releases) (после сборки — `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar`)
+- репозиторий: [Skeltx/FirstPersonModel-Multi-Integration-Fork](https://github.com/Skeltx/FirstPersonModel-Multi-Integration-Fork), ветка `parcool-1.20.1` (форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel))
 
 ## Что добавлено
 
@@ -43,7 +52,7 @@
 ## Установка
 
 1. Убери оригинальный `firstperson-forge-*.jar`, если он установлен: форк использует тот же modId `firstperson` и заменяет оригинал.
-2. Положи `firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar` из [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases) в папку модов инстанса. В сборке Abandoned City 2.0 он лежит внутри DLC (Immersive DLC) — не дублируй его в `minecraft/mods/`.
+2. Положи `firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar` из [Releases](https://github.com/Skeltx/FirstPersonModel-Multi-Integration-Fork/releases) в папку модов инстанса. В сборке Abandoned City 2.0 он лежит внутри DLC (Immersive DLC) — не дублируй его в `minecraft/mods/`.
 3. ParCool 4.0.2.0 нужен для интеграции с анимациями (в сборке лежит в `14_Survival_Stats`). Без ParCool форк работает как обычный First-person Model; Not Enough Animations, TaCZ и Superb Warfare подхватываются автоматически, если установлены. Дополнительных обязательных зависимостей нет.
 
 ## Сборка (без запуска игры)

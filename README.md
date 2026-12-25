@@ -1,8 +1,13 @@
-# FirstPersonModel + ParCool (Abandoned City 2.0 fork)
+# FirstPersonModel — Fork Multi-Integration (Abandoned City 2.0)
 
-> Форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel) **2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** от первого лица.
+> **Статус: BETA.** Мод в активной доработке; возможны баги и несовместимости.
+>
+> Мульти-интеграционный форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel) **2.8.0** для Minecraft **1.20.1 / Forge**, сделанный для сборки **Abandoned City 2.0** (DLC Immersive DLC).
+>
+> **Интеграции:** ParCool 4.0.2.0 (анимации тела от первого лица, включая действия Puffish Bridge и других модов через систему анимаций ParCool), Not Enough Animations, TaCZ, Superb Warfare, Eating Animations; штатные интеграции апстрима (Freecam, PlayerAnimator) сохранены.
+>
 > Возможности, отличия, настройки, установка и сборка — в [README-PARCOOL.md](README-PARCOOL.md).
-> Готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases).
+> Готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-Multi-Integration-Fork/releases).
 
 ---
 
