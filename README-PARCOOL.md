@@ -4,8 +4,9 @@
 
 - modId: `firstperson` (заменяет оригинальный First-person Model, конфликтовать с ним нельзя)
 - версия форка: `2.8.0-parcool.6`
-- исходная лицензия и `LICENSE` сохранены (tr7zw Protective License)
-- готовый jar: `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar`
+- исходная лицензия и `LICENSE` сохранены: MIT, Copyright © 2019 tr7zw; изменения форка распространяются под той же MIT
+- готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases) (после сборки — `versions/1.20.1-forge/build/libs/firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar`)
+- репозиторий: [Skeltx/FirstPersonModel-ParCool](https://github.com/Skeltx/FirstPersonModel-ParCool), ветка `parcool-1.20.1` (форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel))
 
 ## Что добавлено
 
@@ -41,23 +42,29 @@
 
 ## Установка
 
-1. Убери из `minecraft/mods/03_UI_HUD/` оригинальный `firstperson-forge-*.jar`, если он есть.
-2. Положи `firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar` в `minecraft/mods/03_UI_HUD/` (в сборке Abandoned City 2.0 он перенесён в `minecraft/DLCs/Immersive DLC/mods/`).
-3. ParCool 4.0.2.0 должен быть установлен (в сборке лежит в `14_Survival_Stats`). Дополнительных зависимостей у форка нет.
+1. Убери оригинальный `firstperson-forge-*.jar`, если он установлен: форк использует тот же modId `firstperson` и заменяет оригинал.
+2. Положи `firstperson-forge-2.8.0-parcool.6-mc1.20.1.jar` из [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases) в папку модов инстанса. В сборке Abandoned City 2.0 он лежит внутри DLC (Immersive DLC) — не дублируй его в `minecraft/mods/`.
+3. ParCool 4.0.2.0 нужен для интеграции с анимациями (в сборке лежит в `14_Survival_Stats`). Без ParCool форк работает как обычный First-person Model; Not Enough Animations, TaCZ и Superb Warfare подхватываются автоматически, если установлены. Дополнительных обязательных зависимостей нет.
 
 ## Сборка (без запуска игры)
 
-Форк целится только в ветку Forge 1.20.1. Для сборки нужны JDK 25 (запуск Gradle/Stonecutter) и JDK 21 (toolchain компиляции):
+Форк собирается только для ветки Forge 1.20.1. Нужны JDK 25 (запуск Gradle/Stonecutter) и JDK 21 (toolchain компиляции). В свежем клоне нет сгенерированных файлов сборки — обёртка `gradlecw` / `gradlecw.bat` сама восстанавливает их через `gradle-compose`, а затем запускает Gradle.
 
+PowerShell (Windows):
 ```powershell
 $env:JAVA_HOME = '<путь к JDK 25>'
-java -Dorg.gradle.java.installations.paths=<путь к JDK 21> `
-  -classpath gradle\wrapper\gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain `
-  :1.20.1-forge:build -Pbuild.release `
-  --init-script=gradle/parcool-single-version.init.gradle
+$env:JAVA_OPTS = '-Dorg.gradle.java.installations.paths=<путь к JDK 21>'
+.\gradlecw.bat :1.20.1-forge:build -Pbuild.release --init-script=gradle/parcool-single-version.init.gradle
 ```
 
-Готовый jar появляется в `versions/1.20.1-forge/build/libs/`.
+Linux/macOS:
+```bash
+JAVA_HOME=/path/to/jdk25 \
+JAVA_OPTS="-Dorg.gradle.java.installations.paths=/path/to/jdk21" \
+./gradlecw :1.20.1-forge:build -Pbuild.release --init-script=gradle/parcool-single-version.init.gradle
+```
+
+Готовый jar появляется в `versions/1.20.1-forge/build/libs/`. Тот же файл собирается в GitHub Actions (`.github/workflows/build.yml`).
 
 ## Проверка
 

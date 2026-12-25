@@ -1,3 +1,11 @@
+# FirstPersonModel + ParCool (Abandoned City 2.0 fork)
+
+> Форк [tr7zw/FirstPersonModel](https://github.com/tr7zw/FirstPersonModel) **2.8.0** для Minecraft **1.20.1 / Forge** с поддержкой анимаций **ParCool 4.0.2.0** от первого лица.
+> Возможности, отличия, настройки, установка и сборка — в [README-PARCOOL.md](README-PARCOOL.md).
+> Готовый jar: [Releases](https://github.com/Skeltx/FirstPersonModel-ParCool/releases).
+
+---
+
 # First Person Models
 
 [![Downloads](http://cf.way2muchnoise.eu/full_333287_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/first-person-model/)
